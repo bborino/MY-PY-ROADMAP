@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Learning Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #f5f0e8;
+  --paper: #faf7f2;
+  --ink: #1a1410;
+  --rust: #c4500a;
+  --gold: #d4920a;
+  --sage: #4a6741;
+  --cobalt: #1d3a7a;
+  --muted: #8a7f72;
+  --rule: #d8cfc4;
+  --l1-color: #c4500a;
+  --l2-color: #d4920a;
+  --l3-color: #4a6741;
+  --l4-color: #1d3a7a;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(180,160,130,0.12) 1px, transparent 1px);
+  background-size: 18px 18px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.side-rule {
+  position: fixed;
+  top: 0; bottom: 0;
+  width: 3px;
+  background: repeating-linear-gradient(to bottom, var(--rust) 0px, var(--rust) 24px, transparent 24px, transparent 48px);
+  opacity: 0.15;
+  z-index: 0;
+}
+.side-rule.left { left: 32px; }
+.side-rule.right { right: 32px; }
+
+.page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 60px 40px 100px;
+  position: relative;
+  z-index: 1;
+}
+
+header {
+  text-align: center;
+  padding-bottom: 48px;
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 48px;
+  position: relative;
+  animation: fadeDown 0.7s ease both;
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 14px;
+}
+
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 7vw, 5rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -1px;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+
+header h1 em {
+  font-style: italic;
+  color: var(--rust);
+}
+
+.header-sub {
+  font-size: 0.88rem;
+  color: var(--muted);
+  max-width: 400px;
+  margin: 0 auto 24px;
+  line-height: 1.7;
+}
+
+header::before, header::after {
+  content: '◆';
+  position: absolute;
+  bottom: -10px;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: var(--paper);
+  padding: 0 8px;
+}
+header::before { left: 0; }
+header::after  { right: 0; }
+
+.progress-strip {
+  background: var(--cream);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 16px 20px;
+  margin-bottom: 40px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  animation: fadeIn 0.6s 0.2s ease both;
+}
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+.prog-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.prog-track {
+  flex: 1;
+  height: 5px;
+  background: var(--rule);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.prog-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--rust), var(--gold));
+  border-radius: 99px;
+  transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+  width: 0%;
+}
+
+.prog-count {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--ink);
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.level-nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border: 1.5px solid var(--ink);
+  margin-bottom: 40px;
+  animation: fadeIn 0.5s 0.1s ease both;
+}
+
+.lvl-tab {
+  padding: 14px 10px;
+  text-align: center;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  border-right: 1.5px solid var(--ink);
+  transition: background 0.2s, color 0.2s;
+  position: relative;
+}
+.lvl-tab:last-child { border-right: none; }
+
+.lvl-tab .tab-num {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: block;
+  line-height: 1;
+  margin-bottom: 3px;
+}
+
+.lvl-tab .tab-name {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  display: block;
+  color: var(--muted);
+}
+
+.lvl-tab[data-l="1"] .tab-num { color: var(--l1-color); }
+.lvl-tab[data-l="2"] .tab-num { color: var(--l2-color); }
+.lvl-tab[data-l="3"] .tab-num { color: var(--l3-color); }
+.lvl-tab[data-l="4"] .tab-num { color: var(--l4-color); }
+
+.lvl-tab.active[data-l="1"] { background: var(--l1-color); }
+.lvl-tab.active[data-l="2"] { background: var(--l2-color); }
+.lvl-tab.active[data-l="3"] { background: var(--l3-color); }
+.lvl-tab.active[data-l="4"] { background: var(--l4-color); }
+
+.lvl-tab.active .tab-num,
+.lvl-tab.active .tab-name { color: #fff !important; }
+
+.lvl-tab:hover:not(.active) { background: var(--cream); }
+
+.tab-pip {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 3px;
+  background: var(--rule);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.tab-pip-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: currentColor;
+  transition: width 0.4s ease;
+  width: 0%;
+}
+.lvl-tab.active .tab-pip { background: rgba(255,255,255,0.3); }
+
+.level-panel { display: none; }
+.level-panel.active {
+  display: block;
+  animation: slideIn 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+@keyframes slideIn {
+  from { opacity:0; transform: translateX(12px); }
+  to   { opacity:1; transform: translateX(0); }
+}
+
+.level-masthead {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 32px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.level-num-big {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 5rem;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0.12;
+  flex-shrink: 0;
+}
+
+.level-info-col { flex: 1; }
+
+.level-title-sm {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.level-desc-sm {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.level-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.sec-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.sec-label::before { content:'§'; }
+.sec-label::after { content:''; flex:1; height:1px; background: var(--rule); }
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 8px;
+  margin-bottom: 36px;
+}
+
+.sk {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 13px;
+  background: var(--cream);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.15s;
+  user-select: none;
+}
+
+.sk:hover { border-color: var(--muted); background: #ede8de; }
+
+.sk.done {
+  border-color: currentColor;
+  background: color-mix(in srgb, currentColor 7%, var(--paper));
+}
+
+.sk-box {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid currentColor;
+  border-radius: 1px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  transition: background 0.15s;
+  color: inherit;
+}
+
+.sk.done .sk-box { background: currentColor; }
+.sk.done .sk-box::after {
+  content: '✓';
+  color: var(--paper);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.sk-name {
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.sk-hint {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.63rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.projects-col { margin-bottom: 28px; }
+
+.proj-card {
+  border: 1.5px solid;
+  border-radius: 2px;
+  padding: 20px 22px;
+  margin-bottom: 12px;
+  position: relative;
+  transition: transform 0.18s, box-shadow 0.18s;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.proj-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 currentColor;
+}
+
+.proj-card::after {
+  content: attr(data-num);
+  position: absolute;
+  right: 18px;
+  top: 14px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 2.8rem;
+  font-weight: 700;
+  opacity: 0.06;
+  line-height: 1;
+  color: currentColor;
+}
+
+.proj-tag-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.proj-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  padding: 3px 8px;
+  background: currentColor;
+  color: var(--paper);
+  border-radius: 1px;
+}
+
+.proj-diff {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  color: currentColor;
+  opacity: 0.7;
+}
+
+.proj-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.proj-desc {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.65;
+  margin-bottom: 12px;
+}
+
+.proj-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+
+.ptag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  padding: 2px 7px;
+  background: var(--cream);
+  border: 1px solid var(--rule);
+  border-radius: 1px;
+  color: var(--muted);
+}
+
+.tip {
+  display: flex;
+  gap: 14px;
+  padding: 16px 18px;
+  border-left: 3px solid currentColor;
+  background: color-mix(in srgb, currentColor 5%, var(--paper));
+  margin-top: 8px;
+  border-radius: 0 2px 2px 0;
+}
+
+.tip-icon { font-size: 1.1rem; flex-shrink: 0; }
+.tip-body { font-size: 0.79rem; color: var(--muted); line-height: 1.7; font-style: italic; }
+.tip-body strong { color: var(--ink); font-style: normal; }
+
+.footer-row {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-sig {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.reset-btn {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  border-radius: 1px;
+  transition: all 0.18s;
+}
+.reset-btn:hover { border-color: var(--rust); color: var(--rust); }
+
+@media (max-width: 600px) {
+  .page { padding: 40px 20px 80px; }
+  .level-nav { grid-template-columns: repeat(2, 1fr); }
+  .lvl-tab:nth-child(2) { border-right: none; }
+  .lvl-tab:nth-child(3) { border-top: 1.5px solid var(--ink); }
+  .lvl-tab:nth-child(4) { border-top: 1.5px solid var(--ink); border-right: none; }
+  .skills-grid { grid-template-columns: 1fr 1fr; }
+  .level-num-big { font-size: 3rem; }
+  .side-rule { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="side-rule left"></div>
+<div class="side-rule right"></div>
+
+<div class="page">
+
+  <header>
+    <div class="eyebrow">The Complete Guide · 2025 Edition</div>
+    <h1>Python<br><em>Mastery</em><br>Roadmap</h1>
+    <p class="header-sub">A structured path from your first print() to production-grade systems — with real projects at every level.</p>
+  </header>
+
+  <div class="progress-strip">
+    <span class="prog-label">Progress</span>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+    <span class="prog-count" id="prog-count">0 / 48</span>
+  </div>
+
+  <div class="level-nav">
+    <button class="lvl-tab active" data-l="1" onclick="showLevel(1)">
+      <span class="tab-num">I</span>
+      <span class="tab-name">Beginner</span>
+      <div class="tab-pip"><div class="tab-pip-fill" id="pip-1" style="color:var(--l1-color)"></div></div>
+    </button>
+    <button class="lvl-tab" data-l="2" onclick="showLevel(2)">
+      <span class="tab-num">II</span>
+      <span class="tab-name">Intermediate</span>
+      <div class="tab-pip"><div class="tab-pip-fill" id="pip-2" style="color:var(--l2-color)"></div></div>
+    </button>
+    <button class="lvl-tab" data-l="3" onclick="showLevel(3)">
+      <span class="tab-num">III</span>
+      <span class="tab-name">Advanced</span>
+      <div class="tab-pip"><div class="tab-pip-fill" id="pip-3" style="color:var(--l3-color)"></div></div>
+    </button>
+    <button class="lvl-tab" data-l="4" onclick="showLevel(4)">
+      <span class="tab-num">IV</span>
+      <span class="tab-name">Expert</span>
+      <div class="tab-pip"><div class="tab-pip-fill" id="pip-4" style="color:var(--l4-color)"></div></div>
+    </button>
+  </div>
+
+  <!-- LEVEL 1 -->
+  <div class="level-panel active" id="panel-1">
+    <div class="level-masthead">
+      <div class="level-num-big" style="color:var(--l1-color)">I</div>
+      <div class="level-info-col">
+        <div class="level-title-sm">Beginner</div>
+        <div class="level-desc-sm">Master the fundamentals: syntax, data structures, logic, and your first real programs.</div>
+      </div>
+      <div class="level-badge" style="color:var(--l1-color)">0–3 Months</div>
+    </div>
+    <div class="sec-label">Core Skills</div>
+    <div class="skills-grid">
+      <div class="sk" style="color:var(--l1-color)" data-k="1-1" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Python Setup</div><div class="sk-hint">install · venv · VS Code</div></div></div>
+      <div class="sk" style="color:var(--l1-color)" data-k="1-2" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Variables &amp; Data Types</div><div class="sk-hint">int · str · float · bool</div></div></div>
+      <div class="sk" style="color:var(--l1-color)" data-k="1-3" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Operators</div><div class="sk-hint">arithmetic · comparison · logical</div></div></div>
+      <div class="sk" style="color:var(--l1-color)" data-k="1-4" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Strings &amp; f-strings</div><div class="sk-hint">slicing · format · methods</div></div></div>
+      <div class="sk" style="color:var(--l1-color)" data-k="1-5" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Conditionals</div><div class="sk-hint">if · elif · else · match</div></div></div>
+      <div class="sk" style="color:var(--l1-color)" data-k="1-6" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Loops</div><div class="sk-hint">for · while · break · continue</div></div></div>
+      <div class="sk" style="color:var(--l1-color)" data-k="1-7" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Lists &amp; Tuples</div><div class="sk-hint">indexing · slicing · methods</div></div></div>
+      <div class="sk" style="color:var(--l1-color)" data-k="1-8" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Dicts &amp; Sets</div><div class="sk-hint">key-value · uniqueness</div></div></div>
+      <div class="sk" style="color:var(--l1-color)" data-k="1-9" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Functions</div><div class="sk-hint">def · args · return · scope</div></div></div>
+      <div class="sk" style="color:var(--l1-color)" data-k="1-10" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Input / Output</div><div class="sk-hint">input() · print() · type casting</div></div></div>
+      <div class="sk" style="color:var(--l1-color)" data-k="1-11" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Error Handling</div><div class="sk-hint">try · except · finally</div></div></div>
+      <div class="sk" style="color:var(--l1-color)" data-k="1-12" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Standard Modules</div><div class="sk-hint">math · random · os · datetime</div></div></div>
+    </div>
+    <div class="sec-label">Projects</div>
+    <div class="projects-col">
+      <div class="proj-card" style="border-color:var(--l1-color);color:var(--l1-color)" data-num="01">
+        <div class="proj-tag-row"><span class="proj-badge">Project 01</span><span class="proj-diff">★☆☆☆</span></div>
+        <div class="proj-name">Number Guessing Game</div>
+        <div class="proj-desc">The computer picks a random number 1–100. User gets 7 guesses with hints (too high / too low). Track attempts, calculate score, show a leaderboard of best runs, and add a replay loop.</div>
+        <div class="proj-tags"><span class="ptag">random</span><span class="ptag">while loop</span><span class="ptag">conditionals</span><span class="ptag">functions</span></div>
+      </div>
+      <div class="proj-card" style="border-color:var(--l1-color);color:var(--l1-color)" data-num="02">
+        <div class="proj-tag-row"><span class="proj-badge">Project 02</span><span class="proj-diff">★★☆☆</span></div>
+        <div class="proj-name">Expense Tracker CLI</div>
+        <div class="proj-desc">Menu-driven app to log, categorize, and view daily expenses. Store entries as a list of dicts. Show category totals, spending alerts when over budget, and save/load data to a plain text file.</div>
+        <div class="proj-tags"><span class="ptag">dicts</span><span class="ptag">lists</span><span class="ptag">file I/O</span><span class="ptag">functions</span></div>
+      </div>
+      <div class="proj-card" style="border-color:var(--l1-color);color:var(--l1-color)" data-num="03">
+        <div class="proj-tag-row"><span class="proj-badge">Project 03</span><span class="proj-diff">★★☆☆</span></div>
+        <div class="proj-name">Word Frequency Analyser</div>
+        <div class="proj-desc">Accept any text input or .txt file. Count word frequency, ignore stopwords, and display a sorted ranked list. Add a reading level estimate using average word length and sentence count.</div>
+        <div class="proj-tags"><span class="ptag">strings</span><span class="ptag">dicts</span><span class="ptag">file I/O</span><span class="ptag">sorting</span></div>
+      </div>
+    </div>
+    <div class="tip" style="color:var(--l1-color)">
+      <span class="tip-icon">✏️</span>
+      <div class="tip-body"><strong>Beginner's rule:</strong> Never copy-paste code. Type every example by hand. Use <strong>pythontutor.com</strong> to watch execution step by step — it will change how you think about loops and scope.</div>
+    </div>
+  </div>
+
+  <!-- LEVEL 2 -->
+  <div class="level-panel" id="panel-2">
+    <div class="level-masthead">
+      <div class="level-num-big" style="color:var(--l2-color)">II</div>
+      <div class="level-info-col">
+        <div class="level-title-sm">Intermediate</div>
+        <div class="level-desc-sm">Object-oriented thinking, real APIs, data processing, and writing code that actually gets tested.</div>
+      </div>
+      <div class="level-badge" style="color:var(--l2-color)">3–8 Months</div>
+    </div>
+    <div class="sec-label">Core Skills</div>
+    <div class="skills-grid">
+      <div class="sk" style="color:var(--l2-color)" data-k="2-1" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">OOP Fundamentals</div><div class="sk-hint">class · __init__ · self</div></div></div>
+      <div class="sk" style="color:var(--l2-color)" data-k="2-2" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Inheritance</div><div class="sk-hint">super() · polymorphism</div></div></div>
+      <div class="sk" style="color:var(--l2-color)" data-k="2-3" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">File Handling</div><div class="sk-hint">CSV · JSON · pathlib</div></div></div>
+      <div class="sk" style="color:var(--l2-color)" data-k="2-4" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Comprehensions</div><div class="sk-hint">list · dict · set · generator</div></div></div>
+      <div class="sk" style="color:var(--l2-color)" data-k="2-5" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Lambda &amp; Higher-Order</div><div class="sk-hint">map · filter · sorted</div></div></div>
+      <div class="sk" style="color:var(--l2-color)" data-k="2-6" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Decorators</div><div class="sk-hint">@wraps · timing · caching</div></div></div>
+      <div class="sk" style="color:var(--l2-color)" data-k="2-7" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Custom Exceptions</div><div class="sk-hint">raise · hierarchy</div></div></div>
+      <div class="sk" style="color:var(--l2-color)" data-k="2-8" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">pip &amp; Virtual Envs</div><div class="sk-hint">venv · requirements.txt</div></div></div>
+      <div class="sk" style="color:var(--l2-color)" data-k="2-9" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">HTTP &amp; APIs</div><div class="sk-hint">requests · REST · JSON parsing</div></div></div>
+      <div class="sk" style="color:var(--l2-color)" data-k="2-10" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Unit Testing</div><div class="sk-hint">pytest · assert · fixtures</div></div></div>
+      <div class="sk" style="color:var(--l2-color)" data-k="2-11" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Regex</div><div class="sk-hint">re module · groups · search</div></div></div>
+      <div class="sk" style="color:var(--l2-color)" data-k="2-12" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Pandas Basics</div><div class="sk-hint">DataFrame · read_csv · groupby</div></div></div>
+    </div>
+    <div class="sec-label">Projects</div>
+    <div class="projects-col">
+      <div class="proj-card" style="border-color:var(--l2-color);color:var(--l2-color)" data-num="04">
+        <div class="proj-tag-row"><span class="proj-badge">Project 04</span><span class="proj-diff">★★☆☆</span></div>
+        <div class="proj-name">Live Weather Dashboard</div>
+        <div class="proj-desc">Fetch real-time weather from OpenWeatherMap API. Display temperature, humidity, wind, UV index and a 5-day forecast. Cache results to JSON to limit API calls. Handle all error states gracefully.</div>
+        <div class="proj-tags"><span class="ptag">requests</span><span class="ptag">JSON</span><span class="ptag">OOP</span><span class="ptag">file I/O</span><span class="ptag">exceptions</span></div>
+      </div>
+      <div class="proj-card" style="border-color:var(--l2-color);color:var(--l2-color)" data-num="05">
+        <div class="proj-tag-row"><span class="proj-badge">Project 05</span><span class="proj-diff">★★★☆</span></div>
+        <div class="proj-name">Student Grade System</div>
+        <div class="proj-desc">OOP-based grade management: Student, Subject, and Report classes. Calculate GPA, generate reports, export to CSV. Write a full pytest suite covering edge cases like missing grades and invalid input.</div>
+        <div class="proj-tags"><span class="ptag">OOP</span><span class="ptag">inheritance</span><span class="ptag">CSV</span><span class="ptag">pytest</span><span class="ptag">pandas</span></div>
+      </div>
+      <div class="proj-card" style="border-color:var(--l2-color);color:var(--l2-color)" data-num="06">
+        <div class="proj-tag-row"><span class="proj-badge">Project 06</span><span class="proj-diff">★★★☆</span></div>
+        <div class="proj-name">Job Board Scraper</div>
+        <div class="proj-desc">Scrape entry-level tech listings from a public job board. Extract title, company, salary, and location. Filter by keyword with regex. Store to JSON, deduplicate by URL, and send a daily digest email via smtplib.</div>
+        <div class="proj-tags"><span class="ptag">BeautifulSoup</span><span class="ptag">regex</span><span class="ptag">requests</span><span class="ptag">smtplib</span></div>
+      </div>
+    </div>
+    <div class="tip" style="color:var(--l2-color)">
+      <span class="tip-icon">🔍</span>
+      <div class="tip-body"><strong>The intermediate shift:</strong> Stop thinking "how do I write this code" and start thinking "how do I design this system." Before writing a single line, sketch classes and relationships on paper. OOP clicks the moment you model something real that you care about.</div>
+    </div>
+  </div>
+
+  <!-- LEVEL 3 -->
+  <div class="level-panel" id="panel-3">
+    <div class="level-masthead">
+      <div class="level-num-big" style="color:var(--l3-color)">III</div>
+      <div class="level-info-col">
+        <div class="level-title-sm">Advanced</div>
+        <div class="level-desc-sm">Async Python, databases, web frameworks, data science, and deploying your first real application.</div>
+      </div>
+      <div class="level-badge" style="color:var(--l3-color)">8–18 Months</div>
+    </div>
+    <div class="sec-label">Core Skills</div>
+    <div class="skills-grid">
+      <div class="sk" style="color:var(--l3-color)" data-k="3-1" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Async / Await</div><div class="sk-hint">asyncio · coroutines · tasks</div></div></div>
+      <div class="sk" style="color:var(--l3-color)" data-k="3-2" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Generators</div><div class="sk-hint">yield · itertools · lazy eval</div></div></div>
+      <div class="sk" style="color:var(--l3-color)" data-k="3-3" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Context Managers</div><div class="sk-hint">with · __enter__ · __exit__</div></div></div>
+      <div class="sk" style="color:var(--l3-color)" data-k="3-4" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">SQL &amp; SQLAlchemy</div><div class="sk-hint">ORM · migrations · queries</div></div></div>
+      <div class="sk" style="color:var(--l3-color)" data-k="3-5" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">FastAPI / Flask</div><div class="sk-hint">routes · middleware · docs</div></div></div>
+      <div class="sk" style="color:var(--l3-color)" data-k="3-6" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">NumPy &amp; Pandas Pro</div><div class="sk-hint">vectorization · merge · pivot</div></div></div>
+      <div class="sk" style="color:var(--l3-color)" data-k="3-7" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Data Visualisation</div><div class="sk-hint">Matplotlib · Seaborn · Plotly</div></div></div>
+      <div class="sk" style="color:var(--l3-color)" data-k="3-8" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Scikit-learn</div><div class="sk-hint">classification · regression · CV</div></div></div>
+      <div class="sk" style="color:var(--l3-color)" data-k="3-9" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Git &amp; GitHub</div><div class="sk-hint">branches · PRs · code review</div></div></div>
+      <div class="sk" style="color:var(--l3-color)" data-k="3-10" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Docker Fundamentals</div><div class="sk-hint">Dockerfile · Compose · layers</div></div></div>
+      <div class="sk" style="color:var(--l3-color)" data-k="3-11" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Threading &amp; Processes</div><div class="sk-hint">GIL · Pool · Queue</div></div></div>
+      <div class="sk" style="color:var(--l3-color)" data-k="3-12" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Env &amp; Config</div><div class="sk-hint">dotenv · secrets · logging</div></div></div>
+    </div>
+    <div class="sec-label">Projects</div>
+    <div class="projects-col">
+      <div class="proj-card" style="border-color:var(--l3-color);color:var(--l3-color)" data-num="07">
+        <div class="proj-tag-row"><span class="proj-badge">Project 07</span><span class="proj-diff">★★★☆</span></div>
+        <div class="proj-name">Task Manager REST API</div>
+        <div class="proj-desc">Production-ready FastAPI app with JWT authentication, full CRUD for tasks and projects, SQLite via SQLAlchemy ORM, async endpoints, automatic OpenAPI docs, and a Docker container. Deploy free to Railway or Render.</div>
+        <div class="proj-tags"><span class="ptag">FastAPI</span><span class="ptag">SQLAlchemy</span><span class="ptag">JWT</span><span class="ptag">asyncio</span><span class="ptag">Docker</span></div>
+      </div>
+      <div class="proj-card" style="border-color:var(--l3-color);color:var(--l3-color)" data-num="08">
+        <div class="proj-tag-row"><span class="proj-badge">Project 08</span><span class="proj-diff">★★★☆</span></div>
+        <div class="proj-name">Interactive Data Dashboard</div>
+        <div class="proj-desc">Pick a meaningful public dataset (Kenya census, global health, climate). Clean with Pandas, create 6+ visualisations, and publish as a live Streamlit app with interactive filters and downloadable reports.</div>
+        <div class="proj-tags"><span class="ptag">Pandas</span><span class="ptag">NumPy</span><span class="ptag">Plotly</span><span class="ptag">Streamlit</span></div>
+      </div>
+      <div class="proj-card" style="border-color:var(--l3-color);color:var(--l3-color)" data-num="09">
+        <div class="proj-tag-row"><span class="proj-badge">Project 09</span><span class="proj-diff">★★★★</span></div>
+        <div class="proj-name">ML Image Classifier</div>
+        <div class="proj-desc">Train a Scikit-learn or Keras CNN to classify images (e.g. crop disease detection). Build a Flask web UI for real-time image upload and prediction. Include a confusion matrix report page.</div>
+        <div class="proj-tags"><span class="ptag">Scikit-learn</span><span class="ptag">Keras</span><span class="ptag">OpenCV</span><span class="ptag">Flask</span></div>
+      </div>
+    </div>
+    <div class="tip" style="color:var(--l3-color)">
+      <span class="tip-icon">🌿</span>
+      <div class="tip-body"><strong>Portfolio over certificates:</strong> A deployed project with a real URL beats any certificate. Write a proper README for every project — problem, approach, screenshots, setup instructions. Push everything to GitHub.</div>
+    </div>
+  </div>
+
+  <!-- LEVEL 4 -->
+  <div class="level-panel" id="panel-4">
+    <div class="level-masthead">
+      <div class="level-num-big" style="color:var(--l4-color)">IV</div>
+      <div class="level-info-col">
+        <div class="level-title-sm">Expert</div>
+        <div class="level-desc-sm">Production architecture, AI engineering, performance, security — writing Python that scales and ships.</div>
+      </div>
+      <div class="level-badge" style="color:var(--l4-color)">18+ Months</div>
+    </div>
+    <div class="sec-label">Core Skills</div>
+    <div class="skills-grid">
+      <div class="sk" style="color:var(--l4-color)" data-k="4-1" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Design Patterns</div><div class="sk-hint">Singleton · Factory · Observer</div></div></div>
+      <div class="sk" style="color:var(--l4-color)" data-k="4-2" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Metaclasses &amp; ABCs</div><div class="sk-hint">type · __new__ · Protocol</div></div></div>
+      <div class="sk" style="color:var(--l4-color)" data-k="4-3" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Deep Learning</div><div class="sk-hint">PyTorch · TensorFlow · Keras</div></div></div>
+      <div class="sk" style="color:var(--l4-color)" data-k="4-4" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">LLM &amp; AI APIs</div><div class="sk-hint">Anthropic · OpenAI · LangChain</div></div></div>
+      <div class="sk" style="color:var(--l4-color)" data-k="4-5" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Profiling &amp; Optimisation</div><div class="sk-hint">cProfile · Cython · memory</div></div></div>
+      <div class="sk" style="color:var(--l4-color)" data-k="4-6" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">CI/CD Pipelines</div><div class="sk-hint">GitHub Actions · test gates</div></div></div>
+      <div class="sk" style="color:var(--l4-color)" data-k="4-7" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Microservices</div><div class="sk-hint">queues · Redis · gRPC</div></div></div>
+      <div class="sk" style="color:var(--l4-color)" data-k="4-8" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Cloud Platforms</div><div class="sk-hint">AWS Lambda · GCP · Azure</div></div></div>
+      <div class="sk" style="color:var(--l4-color)" data-k="4-9" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Type System</div><div class="sk-hint">mypy · Pydantic · TypeVar</div></div></div>
+      <div class="sk" style="color:var(--l4-color)" data-k="4-10" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Redis &amp; Caching</div><div class="sk-hint">TTL · invalidation · pub/sub</div></div></div>
+      <div class="sk" style="color:var(--l4-color)" data-k="4-11" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Security</div><div class="sk-hint">OWASP · auth · SQL injection</div></div></div>
+      <div class="sk" style="color:var(--l4-color)" data-k="4-12" onclick="toggle(this)"><div class="sk-box"></div><div class="sk-text"><div class="sk-name">Open Source Contribution</div><div class="sk-hint">PRs · reviews · maintainer</div></div></div>
+    </div>
+    <div class="sec-label">Projects</div>
+    <div class="projects-col">
+      <div class="proj-card" style="border-color:var(--l4-color);color:var(--l4-color)" data-num="10">
+        <div class="proj-tag-row"><span class="proj-badge">Project 10</span><span class="proj-diff">★★★★</span></div>
+        <div class="proj-name">AI-Powered Annotation Tool</div>
+        <div class="proj-desc">Use an LLM API to auto-pre-label text or image data, then let a human reviewer accept, reject, or correct the label. Store annotations in PostgreSQL. Add confidence scores and export to COCO/YOLO formats.</div>
+        <div class="proj-tags"><span class="ptag">FastAPI</span><span class="ptag">Anthropic SDK</span><span class="ptag">PostgreSQL</span><span class="ptag">React</span><span class="ptag">Docker</span></div>
+      </div>
+      <div class="proj-card" style="border-color:var(--l4-color);color:var(--l4-color)" data-num="11">
+        <div class="proj-tag-row"><span class="proj-badge">Project 11</span><span class="proj-diff">★★★★</span></div>
+        <div class="proj-name">Async Distributed Crawler</div>
+        <div class="proj-desc">High-performance async scraper with a Redis job queue, configurable rate limiting, proxy rotation, and structured data extraction. Store to PostgreSQL. Add a live monitoring dashboard with crawl stats and error rates.</div>
+        <div class="proj-tags"><span class="ptag">asyncio</span><span class="ptag">aiohttp</span><span class="ptag">Redis</span><span class="ptag">PostgreSQL</span><span class="ptag">Docker Compose</span></div>
+      </div>
+      <div class="proj-card" style="border-color:var(--l4-color);color:var(--l4-color)" data-num="12">
+        <div class="proj-tag-row"><span class="proj-badge">Project 12</span><span class="proj-diff">★★★★</span></div>
+        <div class="proj-name">End-to-End MLOps Platform</div>
+        <div class="proj-desc">Full pipeline: data ingestion → feature engineering → training with MLflow → model serving via FastAPI → drift monitoring. Auto-scale on AWS with full CI/CD via GitHub Actions and 90%+ test coverage.</div>
+        <div class="proj-tags"><span class="ptag">MLflow</span><span class="ptag">PyTorch</span><span class="ptag">FastAPI</span><span class="ptag">AWS</span><span class="ptag">GitHub Actions</span></div>
+      </div>
+    </div>
+    <div class="tip" style="color:var(--l4-color)">
+      <span class="tip-icon">🏛️</span>
+      <div class="tip-body"><strong>The expert's mindset:</strong> How you write code matters as much as what you write. Optimise for the next developer reading your code, not for cleverness. Your biggest leverage is bringing others along — through documentation, code reviews, and open-source contributions.</div>
+    </div>
+  </div>
+
+  <div class="footer-row">
+    <span class="footer-sig">Python Mastery Roadmap · 48 skills · 12 projects</span>
+    <button class="reset-btn" onclick="resetAll()">↺ Reset progress</button>
+  </div>
+
+</div>
+
+<script>
+  const TOTAL = 48;
+  let state = {};
+  try { state = JSON.parse(localStorage.getItem('py-roadmap-v2') || '{}'); } catch(e) {}
+
+  function toggle(el) {
+    const k = el.dataset.k;
+    el.classList.toggle('done');
+    state[k] = el.classList.contains('done');
+    save();
+    updateAll();
+  }
+
+  function save() {
+    try { localStorage.setItem('py-roadmap-v2', JSON.stringify(state)); } catch(e) {}
+  }
+
+  function updateAll() {
+    const done = Object.values(state).filter(Boolean).length;
+    document.getElementById('prog-fill').style.width = (done / TOTAL * 100) + '%';
+    document.getElementById('prog-count').textContent = done + ' / ' + TOTAL;
+    [1,2,3,4].forEach(l => {
+      let lDone = 0;
+      for (let i = 1; i <= 12; i++) { if (state[l + '-' + i]) lDone++; }
+      const pip = document.getElementById('pip-' + l);
+      if (pip) pip.style.width = (lDone / 12 * 100) + '%';
+    });
+  }
+
+  function showLevel(n) {
+    document.querySelectorAll('.level-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.lvl-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + n).classList.add('active');
+    document.querySelector('.lvl-tab[data-l="' + n + '"]').classList.add('active');
+  }
+
+  function resetAll() {
+    if (!confirm('Reset all progress? This cannot be undone.')) return;
+    state = {};
+    save();
+    document.querySelectorAll('.sk').forEach(el => el.classList.remove('done'));
+   
+    updateAll();
+  }
+
+  document.querySelectorAll('.sk[data-k]').forEach(el => {
+    if (state[el.dataset.k]) el.classList.add('done');
+  });
+  updateAll();
+</script>
+</body>
+</html>
