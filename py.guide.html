@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Python Mastery Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0a0a0f;
+  --surface:#111118;
+  --surface2:#18181f;
+  --border:#2a2a35;
+  --text:#e8e8f0;
+  --muted:#6b6b80;
+  --accent-py:#3b82f6;
+  --accent-ml:#8b5cf6;
+  --accent-de:#06b6d4;
+  --accent-green:#10b981;
+  --accent-amber:#f59e0b;
+  --accent-red:#ef4444;
+  --font-head:'Syne',sans-serif;
+  --font-mono:'Space Mono',monospace;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--font-head);min-height:100vh;overflow-x:hidden;}
+
+/* noise overlay */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.4;}
+
+.wrap{max-width:1100px;margin:0 auto;padding:2rem 1.5rem;position:relative;z-index:1;}
+
+/* header */
+header{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:2.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border);}
+.logo{font-size:11px;font-family:var(--font-mono);color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;}
+h1{font-size:clamp(28px,4vw,48px);font-weight:800;line-height:1;letter-spacing:-.02em;}
+h1 span{color:var(--accent-py);}
+.tagline{font-family:var(--font-mono);font-size:12px;color:var(--muted);margin-top:8px;}
+
+/* global stats */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:2rem;}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;}
+.stat-label{font-family:var(--font-mono);font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;}
+.stat-val{font-size:22px;font-weight:700;color:var(--text);}
+.stat-sub{font-size:11px;color:var(--muted);margin-top:2px;}
+
+/* track tabs */
+.tabs{display:flex;gap:6px;margin-bottom:1.5rem;flex-wrap:wrap;}
+.tab{font-family:var(--font-mono);font-size:11px;padding:7px 16px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s;letter-spacing:.05em;text-transform:uppercase;}
+.tab:hover{border-color:var(--muted);color:var(--text);}
+.tab.active{color:#fff;border-color:transparent;}
+.tab[data-track="py"].active{background:var(--accent-py);}
+.tab[data-track="ml"].active{background:var(--accent-ml);}
+.tab[data-track="de"].active{background:var(--accent-de);}
+.tab[data-track="all"].active{background:var(--surface2);border-color:var(--border);color:var(--text);}
+
+/* track panel */
+.track-panel{display:none;}
+.track-panel.active{display:block;}
+
+/* phase block */
+.phase{margin-bottom:1.5rem;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--surface);}
+.phase-header{display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer;user-select:none;transition:background .15s;}
+.phase-header:hover{background:var(--surface2);}
+.phase-num{font-family:var(--font-mono);font-size:11px;color:var(--muted);min-width:28px;}
+.phase-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.phase-meta{flex:1;}
+.phase-title{font-size:16px;font-weight:700;letter-spacing:-.01em;}
+.phase-sub{font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-top:2px;}
+.phase-prog-wrap{display:flex;align-items:center;gap:10px;min-width:140px;}
+.phase-pct{font-family:var(--font-mono);font-size:12px;font-weight:700;min-width:32px;text-align:right;}
+.prog-track{flex:1;height:4px;background:var(--border);border-radius:2px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:2px;transition:width .4s ease;}
+.chevron{font-size:12px;color:var(--muted);transition:transform .2s;margin-left:8px;}
+.phase.open .chevron{transform:rotate(180deg);}
+
+.phase-body{display:none;padding:0 20px 16px;}
+.phase.open .phase-body{display:block;}
+
+/* skill grid */
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin-top:12px;}
+.skill-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);cursor:pointer;transition:border-color .15s,background .15s;}
+.skill-item:hover{border-color:var(--muted);}
+.skill-item.done{border-color:transparent;}
+.skill-check{width:18px;height:18px;border-radius:4px;border:1.5px solid var(--border);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.skill-item.done .skill-check{border-color:transparent;}
+.skill-check svg{display:none;width:10px;height:10px;}
+.skill-item.done .skill-check svg{display:block;}
+.skill-text{font-size:13px;line-height:1.4;}
+.skill-tag{font-family:var(--font-mono);font-size:10px;color:var(--muted);margin-top:2px;}
+
+/* project cards */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:12px;}
+.proj-card{padding:14px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);}
+.proj-name{font-size:14px;font-weight:700;margin-bottom:4px;}
+.proj-desc{font-size:12px;color:var(--muted);line-height:1.5;}
+.proj-diff{font-family:var(--font-mono);font-size:10px;margin-top:8px;padding:2px 8px;border-radius:4px;display:inline-block;}
+
+/* reset btn */
+.reset-btn{font-family:var(--font-mono);font-size:11px;padding:6px 14px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s;}
+.reset-btn:hover{border-color:var(--accent-red);color:var(--accent-red);}
+
+/* milestone bar */
+.milestone{margin-bottom:1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;}
+.milestone-title{font-size:13px;font-weight:700;margin-bottom:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-family:var(--font-mono);}
+.m-list{display:flex;flex-direction:column;gap:10px;}
+.m-item{display:flex;align-items:center;gap:12px;font-size:13px;}
+.m-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;border:2px solid var(--border);}
+.m-item.reached .m-dot{border:none;}
+.m-income{font-family:var(--font-mono);font-size:12px;color:var(--muted);margin-left:auto;}
+
+footer{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.footer-note{font-family:var(--font-mono);font-size:11px;color:var(--muted);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <div class="logo">// silentcircuit</div>
+    <h1>Python <span>Mastery</span><br/>Roadmap</h1>
+    <div class="tagline">$ track your progress — python + ai/ml + data engineering</div>
+  </div>
+  <button class="reset-btn" onclick="resetAll()">reset all progress</button>
+</header>
+
+<div class="stats-row" id="globalStats"></div>
+
+<div class="tabs">
+  <button class="tab active" data-track="all" onclick="switchTab('all')">All tracks</button>
+  <button class="tab" data-track="py" onclick="switchTab('py')">Python core</button>
+  <button class="tab" data-track="ml" onclick="switchTab('ml')">AI / ML</button>
+  <button class="tab" data-track="de" onclick="switchTab('de')">Data engineering</button>
+</div>
+
+<div id="panels"></div>
+
+<footer>
+  <div class="footer-note">progress auto-saves to your browser</div>
+  <div class="footer-note" id="lastSaved"></div>
+</footer>
+
+</div>
+
+<script>
+const TRACKS = {
+  py:{
+    label:'Python Core',color:'var(--accent-py)',
+    phases:[
+      {
+        id:'py1',icon:'🐍',title:'Beginner',sub:'0–2 months · foundations',
+        skills:[
+          {id:'py1_1',text:'Variables, data types, operators',tag:'syntax'},
+          {id:'py1_2',text:'Conditionals: if / elif / else',tag:'control flow'},
+          {id:'py1_3',text:'Loops: for, while, break, continue',tag:'control flow'},
+          {id:'py1_4',text:'Functions and return values',tag:'functions'},
+          {id:'py1_5',text:'Lists, tuples, sets, dictionaries',tag:'data structures'},
+          {id:'py1_6',text:'String manipulation and formatting',tag:'strings'},
+          {id:'py1_7',text:'File I/O — read and write files',tag:'i/o'},
+          {id:'py1_8',text:'Error handling: try/except/finally',tag:'exceptions'},
+          {id:'py1_9',text:'Modules and imports',tag:'modules'},
+          {id:'py1_10',text:'List comprehensions',tag:'pythonic'},
+        ],
+        projects:[
+          {name:'Calculator CLI',desc:'Command-line calculator with history',diff:'easy'},
+          {name:'Password Generator',desc:'Random secure password maker',diff:'easy'},
+          {name:'To-do list app',desc:'Save tasks to a text file',diff:'easy'},
+        ]
+      },
+      {
+        id:'py2',icon:'⚙️',title:'Intermediate',sub:'2–5 months · core patterns',
+        skills:[
+          {id:'py2_1',text:'OOP: classes, objects, methods',tag:'oop'},
+          {id:'py2_2',text:'Inheritance and polymorphism',tag:'oop'},
+          {id:'py2_3',text:'Decorators and closures',tag:'advanced functions'},
+          {id:'py2_4',text:'Generators and iterators',tag:'lazy evaluation'},
+          {id:'py2_5',text:'Regular expressions (re module)',tag:'text processing'},
+          {id:'py2_6',text:'Working with JSON and CSV',tag:'data formats'},
+          {id:'py2_7',text:'Virtual environments and pip',tag:'tooling'},
+          {id:'py2_8',text:'Unit testing with pytest',tag:'testing'},
+          {id:'py2_9',text:'HTTP requests with requests library',tag:'networking'},
+          {id:'py2_10',text:'Web scraping with BeautifulSoup',tag:'scraping'},
+        ],
+        projects:[
+          {name:'Web scraper',desc:'Scrape job listings from a site',diff:'medium'},
+          {name:'REST API client',desc:'Pull data from a public API',diff:'medium'},
+          {name:'Quiz game OOP',desc:'Multi-class quiz with scoring',diff:'medium'},
+        ]
+      },
+      {
+        id:'py3',icon:'🔬',title:'Advanced',sub:'5–9 months · pro-level Python',
+        skills:[
+          {id:'py3_1',text:'Async programming: asyncio, await',tag:'concurrency'},
+          {id:'py3_2',text:'Context managers and __dunder__ methods',tag:'oop deep'},
+          {id:'py3_3',text:'Type hints and mypy',tag:'type safety'},
+          {id:'py3_4',text:'Packaging and publishing to PyPI',tag:'distribution'},
+          {id:'py3_5',text:'Profiling and performance optimization',tag:'performance'},
+          {id:'py3_6',text:'FastAPI — build REST APIs',tag:'web'},
+          {id:'py3_7',text:'SQLAlchemy ORM + databases',tag:'databases'},
+          {id:'py3_8',text:'Docker containerization',tag:'devops'},
+          {id:'py3_9',text:'CI/CD with GitHub Actions',tag:'devops'},
+          {id:'py3_10',text:'Design patterns (factory, singleton, observer)',tag:'architecture'},
+        ],
+        projects:[
+          {name:'FastAPI backend',desc:'Full CRUD API with auth + database',diff:'hard'},
+          {name:'Async scraper',desc:'Multi-site concurrent scraper',diff:'hard'},
+          {name:'CLI tool package',desc:'Publish a pip-installable tool',diff:'hard'},
+        ]
+      },
+      {
+        id:'py4',icon:'🏆',title:'Expert',sub:'9–12 months · master level',
+        skills:[
+          {id:'py4_1',text:'CPython internals — GIL, memory model',tag:'internals'},
+          {id:'py4_2',text:'C extensions for Python',tag:'performance'},
+          {id:'py4_3',text:'Metaclasses and descriptors',tag:'meta-programming'},
+          {id:'py4_4',text:'Advanced concurrency: multiprocessing, threading',tag:'concurrency'},
+          {id:'py4_5',text:'Distributed systems concepts',tag:'systems'},
+          {id:'py4_6',text:'Microservices architecture',tag:'architecture'},
+          {id:'py4_7',text:'gRPC APIs',tag:'protocols'},
+          {id:'py4_8',text:'Observability: logging, tracing, metrics',tag:'ops'},
+          {id:'py4_9',text:'Security best practices in Python',tag:'security'},
+          {id:'py4_10',text:'Contributing to open source',tag:'community'},
+        ],
+        projects:[
+          {name:'Microservice system',desc:'3+ services communicating via gRPC',diff:'expert'},
+          {name:'Open source contribution',desc:'Merged PR to a real library',diff:'expert'},
+          {name:'High-perf data pipeline',desc:'Process 1M+ rows/sec in Python',diff:'expert'},
+        ]
+      },
+    ]
+  },
+  ml:{
+    label:'AI / ML',color:'var(--accent-ml)',
+    phases:[
+      {
+        id:'ml1',icon:'📐',title:'Math & foundations',sub:'0–2 months · prerequisite',
+        skills:[
+          {id:'ml1_1',text:'Linear algebra: vectors, matrices, dot products',tag:'math'},
+          {id:'ml1_2',text:'Calculus: derivatives, chain rule, gradients',tag:'math'},
+          {id:'ml1_3',text:'Statistics: distributions, mean, variance',tag:'stats'},
+          {id:'ml1_4',text:'Probability theory and Bayes theorem',tag:'probability'},
+          {id:'ml1_5',text:'NumPy — numerical computing',tag:'numpy'},
+          {id:'ml1_6',text:'Pandas — data manipulation',tag:'pandas'},
+          {id:'ml1_7',text:'Matplotlib & Seaborn — data visualization',tag:'viz'},
+          {id:'ml1_8',text:'Data cleaning and preprocessing pipelines',tag:'data prep'},
+        ],
+        projects:[
+          {name:'EDA project',desc:'Full exploratory analysis on a Kaggle dataset',diff:'easy'},
+          {name:'Stats report',desc:'Statistical summary of real-world data',diff:'easy'},
+        ]
+      },
+      {
+        id:'ml2',icon:'🤖',title:'Classical ML',sub:'2–5 months · sklearn & algorithms',
+        skills:[
+          {id:'ml2_1',text:'Linear & logistic regression',tag:'supervised'},
+          {id:'ml2_2',text:'Decision trees & random forests',tag:'supervised'},
+          {id:'ml2_3',text:'SVM — support vector machines',tag:'supervised'},
+          {id:'ml2_4',text:'K-means and DBSCAN clustering',tag:'unsupervised'},
+          {id:'ml2_5',text:'PCA — dimensionality reduction',tag:'unsupervised'},
+          {id:'ml2_6',text:'Cross-validation and hyperparameter tuning',tag:'model eval'},
+          {id:'ml2_7',text:'Feature engineering and selection',tag:'features'},
+          {id:'ml2_8',text:'Scikit-learn pipelines',tag:'sklearn'},
+          {id:'ml2_9',text:'Model evaluation metrics (F1, AUC, RMSE)',tag:'evaluation'},
+          {id:'ml2_10',text:'XGBoost and LightGBM',tag:'boosting'},
+        ],
+        projects:[
+          {name:'House price predictor',desc:'Regression model with sklearn pipeline',diff:'medium'},
+          {name:'Churn classifier',desc:'Predict customer churn for a telecom',diff:'medium'},
+          {name:'Kaggle competition',desc:'Top 30% finish on any competition',diff:'medium'},
+        ]
+      },
+      {
+        id:'ml3',icon:'🧠',title:'Deep learning',sub:'5–9 months · neural networks',
+        skills:[
+          {id:'ml3_1',text:'Neural network architecture fundamentals',tag:'dl basics'},
+          {id:'ml3_2',text:'PyTorch tensors and autograd',tag:'pytorch'},
+          {id:'ml3_3',text:'CNNs — image classification',tag:'computer vision'},
+          {id:'ml3_4',text:'RNNs, LSTMs — sequence modeling',tag:'sequential'},
+          {id:'ml3_5',text:'Transformers and attention mechanism',tag:'transformers'},
+          {id:'ml3_6',text:'Transfer learning and fine-tuning',tag:'techniques'},
+          {id:'ml3_7',text:'Hugging Face — pretrained models',tag:'nlp'},
+          {id:'ml3_8',text:'Stable Diffusion / image generation',tag:'generative'},
+          {id:'ml3_9',text:'Model training on GPU (Colab/Kaggle free)',tag:'hardware'},
+          {id:'ml3_10',text:'Weights & Biases — experiment tracking',tag:'mlops'},
+        ],
+        projects:[
+          {name:'Image classifier',desc:'Train CNN on custom image dataset',diff:'hard'},
+          {name:'Sentiment analyzer',desc:'Fine-tune BERT on reviews',diff:'hard'},
+          {name:'Text generator',desc:'Fine-tune GPT-2 on custom corpus',diff:'hard'},
+        ]
+      },
+      {
+        id:'ml4',icon:'🚀',title:'LLMs & MLOps',sub:'9–12 months · production AI',
+        skills:[
+          {id:'ml4_1',text:'LLM APIs: OpenAI, Anthropic, Gemini',tag:'llm apis'},
+          {id:'ml4_2',text:'Prompt engineering & few-shot learning',tag:'prompting'},
+          {id:'ml4_3',text:'RAG — retrieval augmented generation',tag:'rag'},
+          {id:'ml4_4',text:'LangChain / LlamaIndex',tag:'frameworks'},
+          {id:'ml4_5',text:'Vector databases: Pinecone, Chroma, Weaviate',tag:'vector db'},
+          {id:'ml4_6',text:'Model deployment with FastAPI + Docker',tag:'deployment'},
+          {id:'ml4_7',text:'Model monitoring and drift detection',tag:'mlops'},
+          {id:'ml4_8',text:'Fine-tuning LLMs (LoRA, QLoRA)',tag:'fine-tuning'},
+          {id:'ml4_9',text:'AI agents and tool use',tag:'agents'},
+          {id:'ml4_10',text:'Responsible AI and bias evaluation',tag:'ethics'},
+        ],
+        projects:[
+          {name:'RAG chatbot',desc:'Chat with your own PDF documents',diff:'hard'},
+          {name:'AI agent',desc:'Autonomous agent that browses + answers',diff:'expert'},
+          {name:'ML API service',desc:'Deployed model with monitoring dashboard',diff:'expert'},
+        ]
+      },
+    ]
+  },
+  de:{
+    label:'Data Engineering',color:'var(--accent-de)',
+    phases:[
+      {
+        id:'de1',icon:'🗄️',title:'Databases & SQL',sub:'0–2 months · data foundations',
+        skills:[
+          {id:'de1_1',text:'SQL: SELECT, JOIN, GROUP BY, subqueries',tag:'sql'},
+          {id:'de1_2',text:'Window functions: ROW_NUMBER, LAG, LEAD',tag:'sql advanced'},
+          {id:'de1_3',text:'PostgreSQL setup and administration',tag:'postgres'},
+          {id:'de1_4',text:'Indexes, query optimization, EXPLAIN',tag:'performance'},
+          {id:'de1_5',text:'Data modeling: star schema, snowflake',tag:'data modeling'},
+          {id:'de1_6',text:'NoSQL: MongoDB fundamentals',tag:'nosql'},
+          {id:'de1_7',text:'Redis — caching and pub/sub',tag:'caching'},
+          {id:'de1_8',text:'Database normalization (1NF–3NF)',tag:'theory'},
+        ],
+        projects:[
+          {name:'SQL analytics report',desc:'Query a public dataset, extract KPIs',diff:'easy'},
+          {name:'Data model design',desc:'Design schema for an e-commerce DB',diff:'medium'},
+        ]
+      },
+      {
+        id:'de2',icon:'🔄',title:'Pipelines & ETL',sub:'2–5 months · moving data',
+        skills:[
+          {id:'de2_1',text:'ETL vs ELT concepts',tag:'concepts'},
+          {id:'de2_2',text:'Apache Airflow — DAGs and scheduling',tag:'orchestration'},
+          {id:'de2_3',text:'dbt — data build tool',tag:'transformation'},
+          {id:'de2_4',text:'Kafka — event streaming basics',tag:'streaming'},
+          {id:'de2_5',text:'Python pipeline scripting with pandas',tag:'scripting'},
+          {id:'de2_6',text:'REST API ingestion patterns',tag:'ingestion'},
+          {id:'de2_7',text:'Data quality checks and validation',tag:'quality'},
+          {id:'de2_8',text:'Incremental vs full refresh strategies',tag:'patterns'},
+          {id:'de2_9',text:'Error handling and pipeline alerts',tag:'reliability'},
+          {id:'de2_10',text:'Delta Lake / Lakehouse concepts',tag:'lake'},
+        ],
+        projects:[
+          {name:'Airflow ETL pipeline',desc:'Ingest API data daily into Postgres',diff:'medium'},
+          {name:'dbt project',desc:'Transform raw data into analytics models',diff:'medium'},
+          {name:'Kafka consumer',desc:'Stream and process real-time events',diff:'hard'},
+        ]
+      },
+      {
+        id:'de3',icon:'☁️',title:'Cloud & big data',sub:'5–9 months · scale',
+        skills:[
+          {id:'de3_1',text:'AWS fundamentals: S3, EC2, RDS, Lambda',tag:'aws'},
+          {id:'de3_2',text:'GCP: BigQuery, Cloud Storage, Dataflow',tag:'gcp'},
+          {id:'de3_3',text:'Apache Spark — distributed processing',tag:'spark'},
+          {id:'de3_4',text:'Databricks platform basics',tag:'databricks'},
+          {id:'de3_5',text:'Snowflake data warehouse',tag:'snowflake'},
+          {id:'de3_6',text:'Infrastructure as code: Terraform basics',tag:'iac'},
+          {id:'de3_7',text:'Cloud cost optimization',tag:'finops'},
+          {id:'de3_8',text:'Data lake architecture patterns',tag:'architecture'},
+          {id:'de3_9',text:'Parquet, Avro, ORC file formats',tag:'formats'},
+          {id:'de3_10',text:'Data governance and lineage',tag:'governance'},
+        ],
+        projects:[
+          {name:'BigQuery warehouse',desc:'Load, model and query 1M+ row dataset',diff:'hard'},
+          {name:'Spark job',desc:'Process large CSV with PySpark on Colab',diff:'hard'},
+          {name:'Cloud pipeline',desc:'End-to-end pipeline on AWS or GCP free tier',diff:'hard'},
+        ]
+      },
+      {
+        id:'de4',icon:'📊',title:'Analytics engineering',sub:'9–12 months · insights layer',
+        skills:[
+          {id:'de4_1',text:'dbt advanced: macros, packages, tests',tag:'dbt'},
+          {id:'de4_2',text:'Metabase or Apache Superset dashboards',tag:'bi'},
+          {id:'de4_3',text:'Data contracts and schema evolution',tag:'contracts'},
+          {id:'de4_4',text:'Reverse ETL — sync warehouse to tools',tag:'reverse etl'},
+          {id:'de4_5',text:'DataOps and CI/CD for data pipelines',tag:'dataops'},
+          {id:'de4_6',text:'Real-time analytics with ClickHouse',tag:'olap'},
+          {id:'de4_7',text:'Semantic layer concepts',tag:'modeling'},
+          {id:'de4_8',text:'Data mesh architecture',tag:'architecture'},
+          {id:'de4_9',text:'Stakeholder communication for data findings',tag:'soft skills'},
+          {id:'de4_10',text:'Portfolio project — end-to-end system',tag:'portfolio'},
+        ],
+        projects:[
+          {name:'Analytics dashboard',desc:'Full pipeline → Metabase dashboard',diff:'hard'},
+          {name:'Real-time system',desc:'Kafka → ClickHouse → live dashboard',diff:'expert'},
+          {name:'Data platform',desc:'Company-grade lakehouse from scratch',diff:'expert'},
+        ]
+      },
+    ]
+  }
+};
+
+const DIFF_COLORS={easy:'var(--accent-green)',medium:'var(--accent-amber)',hard:'var(--accent-py)',expert:'var(--accent-ml)'};
+
+function load(){return JSON.parse(localStorage.getItem('pyRoadmap')||'{}');}
+function save(data){localStorage.setItem('pyRoadmap',JSON.stringify(data));document.getElementById('lastSaved').textContent='saved '+new Date().toLocaleTimeString();}
+
+function toggle(skillId){
+  const data=load();
+  data[skillId]=!data[skillId];
+  save(data);
+  render();
+}
+
+function resetAll(){if(confirm('Reset all progress?')){localStorage.removeItem('pyRoadmap');render();}}
+
+function switchTab(track){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelector(`.tab[data-track="${track}"]`).classList.add('active');
+  document.querySelectorAll('.track-panel').forEach(p=>p.classList.remove('active'));
+  if(track==='all'){
+    document.querySelectorAll('.track-panel').forEach(p=>p.classList.add('active'));
+  } else {
+    document.getElementById('panel-'+track).classList.add('active');
+  }
+}
+
+function togglePhase(phaseId){
+  const el=document.getElementById('phase-'+phaseId);
+  el.classList.toggle('open');
+}
+
+function render(){
+  const data=load();
+  const panels=document.getElementById('panels');
+  panels.innerHTML='';
+
+  let totalSkills=0,doneSkills=0;
+  const trackStats={};
+
+  Object.entries(TRACKS).forEach(([trackKey,track])=>{
+    const panel=document.createElement('div');
+    panel.className='track-panel active';
+    panel.id='panel-'+trackKey;
+
+    let trackDone=0,trackTotal=0;
+
+    track.phases.forEach(phase=>{
+      const phaseDone=phase.skills.filter(s=>data[s.id]).length;
+      const phaseTotal=phase.skills.length;
+      trackDone+=phaseDone; trackTotal+=phaseTotal;
+      totalSkills+=phaseTotal; doneSkills+=phaseDone;
+      const pct=phaseTotal?Math.round(phaseDone/phaseTotal*100):0;
+
+      const phaseEl=document.createElement('div');
+      phaseEl.className='phase';
+      phaseEl.id='phase-'+phase.id;
+
+      phaseEl.innerHTML=`
+        <div class="phase-header" onclick="togglePhase('${phase.id}')">
+          <div class="phase-num">${phase.id.toUpperCase()}</div>
+          <div class="phase-icon" style="background:${track.color}22;">${phase.icon}</div>
+          <div class="phase-meta">
+            <div class="phase-title">${phase.title}</div>
+            <div class="phase-sub">${phase.sub}</div>
+          </div>
+          <div class="phase-prog-wrap">
+            <div class="prog-track"><div class="prog-fill" style="width:${pct}%;background:${track.color};"></div></div>
+            <div class="phase-pct" style="color:${track.color};">${pct}%</div>
+          </div>
+          <div class="chevron">▼</div>
+        </div>
+        <div class="phase-body">
+          <div class="skill-grid">${phase.skills.map(s=>`
+            <div class="skill-item ${data[s.id]?'done':''}" onclick="toggle('${s.id}')" style="${data[s.id]?'background:'+track.color+'18;border-color:'+track.color+'44;':''}">
+              <div class="skill-check" style="${data[s.id]?'background:'+track.color+';':''}">
+                <svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div>
+                <div class="skill-text" style="${data[s.id]?'color:var(--muted);text-decoration:line-through;':''}">${s.text}</div>
+                <div class="skill-tag">${s.tag}</div>
+              </div>
+            </div>`).join('')}
+          </div>
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
+            <div style="font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:.06em;">Projects</div>
+            <div class="proj-grid">${phase.projects.map(p=>`
+              <div class="proj-card">
+                <div class="proj-name">${p.name}</div>
+                <div class="proj-desc">${p.desc}</div>
+                <span class="proj-diff" style="background:${DIFF_COLORS[p.diff]}22;color:${DIFF_COLORS[p.diff]};">${p.diff}</span>
+              </div>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+      panel.appendChild(phaseEl);
+    });
+
+    trackStats[trackKey]={done:trackDone,total:trackTotal};
+    panels.appendChild(panel);
+  });
+
+  // global stats
+  const globalPct=totalSkills?Math.round(doneSkills/totalSkills*100):0;
+  document.getElementById('globalStats').innerHTML=`
+    <div class="stat-card"><div class="stat-label">overall</div><div class="stat-val">${globalPct}%</div><div class="stat-sub">complete</div></div>
+    <div class="stat-card"><div class="stat-label">python core</div><div class="stat-val" style="color:var(--accent-py);">${trackStats.py?.done||0}/${trackStats.py?.total||0}</div><div class="stat-sub">skills done</div></div>
+    <div class="stat-card"><div class="stat-label">AI / ML</div><div class="stat-val" style="color:var(--accent-ml);">${trackStats.ml?.done||0}/${trackStats.ml?.total||0}</div><div class="stat-sub">skills done</div></div>
+    <div class="stat-card"><div class="stat-label">data eng</div><div class="stat-val" style="color:var(--accent-de);">${trackStats.de?.done||0}/${trackStats.de?.total||0}</div><div class="stat-sub">skills done</div></div>
+    <div class="stat-card"><div class="stat-label">total skills</div><div class="stat-val">${doneSkills}</div><div class="stat-sub">of ${totalSkills}</div></div>
+  `;
+
+  // restore tab state
+  const activeTab=document.querySelector('.tab.active');
+  if(activeTab) switchTab(activeTab.dataset.track);
+}
+
+render();
+</script>
+</body>
+</html>
